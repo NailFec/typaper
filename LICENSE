@@ -1,0 +1,24 @@
+Typaper is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+Typaper is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+Typaper. If not, see <https://www.gnu.org/licenses/>.
+
+The full GPL-3.0 text is in LICENSE-GPL.
+
+This program incorporates:
+- Zed editor and related crates from https://github.com/zed-industries/zed
+  (GPL-3.0-or-later), copyright Zed Industries and contributors.
+- GPUI from the same Zed revision (Apache-2.0).
+- Typaper core file/buffer code derived from nwriter (Apache-2.0),
+  copyright 2026 NailFec.
+
+Apache-2.0 components remain available under Apache-2.0; the combined
+Typaper application is distributed under GPL-3.0-or-later because it links
+Zed's GPL-licensed editor. See NOTICE and LICENSE-APACHE.

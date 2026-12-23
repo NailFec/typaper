@@ -1,0 +1,33 @@
+Typaper
+Copyright 2026 NailFec
+
+This product includes software developed by NailFec and third-party code.
+
+Zed editor
+  Source: https://github.com/zed-industries/zed
+  Revision: e231594b6b8818ea8d668ee2eb73e1fb09300654
+  License: GPL-3.0-or-later
+  Copyright: Zed Industries and Zed contributors
+  Crates used: editor, language, settings, theme, theme_settings,
+  release_channel, util, assets, and their Zed dependencies.
+
+Typst tree-sitter grammar
+  Source: https://github.com/forfudan/tree-sitter-typst
+  License: Apache-2.0
+  Used for: syntax highlighting in the Zed editor pane.
+
+GPUI
+  Source: https://github.com/zed-industries/zed (same revision)
+  License: Apache-2.0
+  Copyright: Zed Industries and GPUI contributors
+
+nwriter-derived core
+  Source: /home/nailfec/Projects/all/nwriter (snapshot used as the starting point)
+  License: Apache-2.0
+  Copyright: 2026 NailFec
+  Used for: rope buffer, undo history, crash-safe file I/O, search, and
+  configuration persistence.
+
+The Typaper application as a whole is licensed under GPL-3.0-or-later
+because it links Zed's GPL-licensed editor. See LICENSE and LICENSE-GPL.
+Apache-2.0 license text is in LICENSE-APACHE.

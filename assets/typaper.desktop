@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=typaper
+GenericName=Typst Editor
+Comment=Fast, native Typst editor with live preview
+Exec=typaper %F
+Icon=typaper
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/x-typst;
+Keywords=typst;editor;preview;typesetting;
+StartupNotify=true
+StartupWMClass=typaper

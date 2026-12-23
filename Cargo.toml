@@ -1,0 +1,46 @@
+[workspace]
+resolver = "3"
+members = ["crates/typaper", "crates/typaper-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+typaper-core = { path = "crates/typaper-core" }
+# Zed editor and the matching GPUI revision. crates.io gpui 0.3.0 cannot host Zed's editor.
+gpui = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654", default-features = false }
+gpui_platform = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654", default-features = false }
+editor = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654" }
+language = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654" }
+settings = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654" }
+theme = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654" }
+theme_settings = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654" }
+release_channel = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654" }
+util = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654", features = ["debug-embed"] }
+assets = { git = "https://github.com/zed-industries/zed", rev = "e231594b6b8818ea8d668ee2eb73e1fb09300654" }
+# Match Zed's lockfile so Mermaid/SVG crates resolve together.
+svgtypes = "=0.16.1"
+yawc = { version = "=0.4.2", default-features = false }
+rust-embed = { version = "=8.11.0", features = ["include-exclude", "compression"] }
+rust-embed-impl = "=8.11.0"
+rust-embed-utils = "=8.11.0"
+merman-core = { version = "=0.8.0-alpha.5", default-features = false }
+merman-render = { version = "=0.8.0-alpha.5", default-features = false }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Optimized but quick to link, for local iteration.
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+strip = false
+
+# Zed needs this so grammar crates share one `tree_sitter_language::LanguageFn`.
+[patch.crates-io]
+tree-sitter-language = { git = "https://github.com/tree-sitter/tree-sitter", rev = "803c6ebaac27d69e1808b45058482e868d073ceb" }

@@ -1,0 +1,41 @@
+[package]
+name = "typaper"
+description = "A fast, native Typst editor with live preview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+typaper-core.workspace = true
+gpui = { workspace = true, features = ["font-kit", "wayland", "x11"] }
+gpui_platform = { workspace = true, features = ["font-kit", "wayland", "x11"] }
+editor.workspace = true
+language.workspace = true
+settings.workspace = true
+theme.workspace = true
+theme_settings.workspace = true
+release_channel.workspace = true
+util.workspace = true
+assets.workspace = true
+svgtypes.workspace = true
+yawc.workspace = true
+rust-embed.workspace = true
+rust-embed-impl.workspace = true
+rust-embed-utils.workspace = true
+merman-core.workspace = true
+merman-render.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+smallvec = "1"
+tempfile = "3.27"
+tiny-skia = "0.12"
+typst = "=0.15.1"
+typst-kit = { version = "=0.15.1", features = ["datetime", "embedded-fonts", "scan-fonts"] }
+typst-layout = "=0.15.1"
+typst-render = "=0.15.1"
+typst-syntax = "=0.15.1"
+tree-sitter = { git = "https://github.com/tree-sitter/tree-sitter", rev = "803c6ebaac27d69e1808b45058482e868d073ceb" }
+tree-sitter-typst = "0.1.3"
+unicode-segmentation = "1"
+
+[dev-dependencies]
+gpui = { workspace = true, features = ["test-support", "font-kit", "wayland", "x11"] }
